@@ -1,0 +1,300 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+:root {
+    --bg-light: #FFF9F9;
+    --primary-pink: #E8A1A9;
+    --accent-lilac: #E6E6FA;
+    --text-plum: #4A154B;
+    --text-soft: #6D5B6E;
+    --glass-white: rgba(255, 255, 255, 0.88);
+    --glass-border: rgba(232, 161, 169, 0.15);
+    --white: #ffffff;
+    --shadow-soft: 0 15px 35px rgba(232, 161, 169, 0.12);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text-soft);
+    background: var(--bg-light) url('bg_soft.png') no-repeat center center fixed;
+    background-size: cover;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+header {
+    background: linear-gradient(135deg, rgba(255, 249, 249, 0.9), rgba(230, 230, 250, 0.8));
+    color: var(--text-plum);
+    padding: 8rem 1rem;
+    text-align: center;
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid var(--glass-border);
+    clip-path: ellipse(120% 100% at 50% 0%);
+}
+
+header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    letter-spacing: 1px;
+    font-style: italic;
+    color: var(--text-plum);
+}
+
+header p {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--text-soft);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+nav {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(20px);
+    padding: 0.8rem 2rem;
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto;
+    max-width: 90%;
+    z-index: 1000;
+    border: 1px solid var(--glass-border);
+    border-radius: 100px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+nav a {
+    color: var(--text-plum);
+    text-decoration: none;
+    font-weight: 600;
+    text-transform: lowercase;
+    font-variant: small-caps;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    transition: all 0.4s ease;
+    padding: 0.6rem 1.4rem;
+    border-radius: 50px;
+}
+
+nav a:hover {
+    background: var(--accent-lilac);
+    color: var(--text-plum);
+}
+
+section {
+    max-width: 950px;
+    margin: 6rem auto;
+    padding: 5rem;
+    background: var(--glass-white);
+    backdrop-filter: blur(25px);
+    border: 1px solid var(--glass-border);
+    border-radius: 80px 20px 80px 20px;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    overflow: visible;
+}
+
+section::before {
+    content: '';
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, var(--accent-lilac) 0%, transparent 70%);
+    top: -50px;
+    right: -50px;
+    z-index: -1;
+    opacity: 0.4;
+    filter: blur(40px);
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    color: var(--text-plum);
+    margin-bottom: 3.5rem;
+    position: relative;
+    display: inline-block;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border: 2px solid var(--primary-pink);
+    border-radius: 50%;
+    top: -15px;
+    left: -20px;
+    z-index: -1;
+    opacity: 0.2;
+}
+
+.profile-container {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+}
+
+.profile-img {
+    width: 280px;
+    height: 280px;
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+    object-fit: cover;
+    border: 1px solid var(--primary-pink);
+    padding: 8px;
+    background: var(--white);
+    box-shadow: var(--shadow-soft);
+    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.profile-img:hover {
+    transform: rotate(-3deg) scale(1.05);
+    border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 3rem;
+    margin-top: 4rem;
+}
+
+.skill-card,
+.project-card {
+    background: var(--white);
+    padding: 3.5rem;
+    border-radius: 40px 10px;
+    border: 1px solid transparent;
+    transition: all 0.5s ease;
+    box-shadow: 0 8px 25px rgba(232, 161, 169, 0.05);
+    position: relative;
+}
+
+.skill-card h4,
+.project-card h4 {
+    color: var(--text-plum);
+    margin-bottom: 1.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+}
+
+form {
+    display: grid;
+    gap: 1.8rem;
+}
+
+input,
+textarea {
+    padding: 1.5rem;
+    border: 1px solid #F3E8EE;
+    border-radius: 15px 30px;
+    background: #FFFDFC;
+    color: var(--text-plum);
+    font-family: inherit;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--primary-pink);
+    background: var(--white);
+    border-radius: 30px 15px;
+    box-shadow: 0 0 20px rgba(232, 161, 169, 0.1);
+}
+
+button {
+    padding: 1.4rem;
+    background: linear-gradient(135deg, var(--primary-pink), #D88E96);
+    color: var(--white);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    transition: all 0.4s;
+    box-shadow: 0 10px 30px rgba(232, 161, 169, 0.3);
+}
+
+footer {
+    text-align: center;
+    padding: 8rem 1rem;
+    background: linear-gradient(to top, rgba(230, 230, 250, 0.2), transparent);
+    color: var(--text-soft);
+    margin-top: 4rem;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 3.5rem;
+    margin-top: 4rem;
+}
+
+.social-links a {
+    color: var(--text-plum);
+    font-size: 1.3rem;
+    transition: all 0.4s;
+    text-decoration: none;
+    padding: 0.5rem;
+}
+
+footer p {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--text-plum);
+    font-style: italic;
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 10rem 1rem 6rem;
+    }
+
+    header h1 {
+        font-size: 3rem;
+    }
+
+    nav {
+        top: 10px;
+        padding: 0.5rem 1rem;
+    }
+
+    .profile-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 3rem;
+    }
+
+    section {
+        padding: 3rem 1.5rem;
+        margin: 2rem 1rem;
+        border-radius: 40px 10px;
+    }
+
+    nav ul {
+        gap: 0.5rem;
+    }
+
+    nav a {
+        padding: 0.5rem 0.8rem;
+        font-size: 0.85rem;
+    }
+}
